@@ -1,0 +1,78 @@
+# ── Secrets & credentials ────────────────────────────────────────────────────
+*.env
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+kubeconfig
+kubeconfig*
+*kubeconfig*
+.vault-token
+.vault_pass
+vault_pass*
+age.key
+*.age
+sops.yaml
+.sops.yaml
+
+# ── Terraform ────────────────────────────────────────────────────────────────
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfvars
+!*.example.tfvars
+
+# ── Ansible ──────────────────────────────────────────────────────────────────
+*.retry
+.ansible/
+ansible/tmp/
+inventory/hosts
+group_vars/all/vault.yml
+host_vars/*/vault.yml
+
+# ── Packer ───────────────────────────────────────────────────────────────────
+packer_cache/
+*.box
+manifest.json
+
+# ── Helm ─────────────────────────────────────────────────────────────────────
+charts/*.tgz
+.helm/
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editors ──────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.direnv/
+
+# ── Python (for Ansible venvs, scripts) ──────────────────────────────────────
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ── Logs & temp ──────────────────────────────────────────────────────────────
+*.log
+tmp/
+temp/
+.tmp/
