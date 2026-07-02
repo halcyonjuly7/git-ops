@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: http://forgejo.management:3000/you/gitops-learn
+    repoURL: http://192.168.6.236:3000/homelab/infra
     targetRevision: HEAD
     path: apps
   destination:
