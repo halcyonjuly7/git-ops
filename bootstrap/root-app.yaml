@@ -6,8 +6,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: http://192.168.6.236:3000/homelab/infra
-    targetRevision: HEAD
+    repoURL: http://192.168.4.241:3000/homelab/infra
+    targetRevision: main
     path: apps
   destination:
     server: https://kubernetes.default.svc
