@@ -19,7 +19,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: http://192.168.6.236:3000/homelab/git-ops
+        repoURL: http://192.168.4.241:3000/homelab/git-ops
         targetRevision: HEAD
         path: projects/hello-app/overlays/{{ env }}
       destination:
