@@ -1,20 +1,35 @@
 apiVersion: argoproj.io/v1alpha1
-kind: Application
+kind: ApplicationSet
 metadata:
-  name: hello-app-dev
+  name: hello-app
   namespace: argocd
+
 spec:
-  project: default
-  source:
-    repoURL: https://github.com/you/gitops-learn
-    targetRevision: HEAD
-    path: hello-app/overlays/dev
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: hello-dev
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: staging
+          - env: prod
+
+  template:
+    metadata:
+      name: hello-app-{{ env }}
+
+    spec:
+      project: default
+      source:
+        repoURL: http://192.168.6.236:3000/homelab/git-ops
+        targetRevision: HEAD
+        path: hello-app/overlays/{{ env }}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: hello-{{env}}
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
