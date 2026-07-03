@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: http://192.168.4.241:3000/homelab/infra
+    repoURL: http://192.168.4.241:3000/homelab/git-ops
     targetRevision: main
     path: apps
   destination:
