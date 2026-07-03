@@ -3,7 +3,7 @@ kind: Kustomization
 
 namespace: hello-staging
 
-namePrefix: dev-
+namePrefix: staging-
 
 resources:
   - ../../base
