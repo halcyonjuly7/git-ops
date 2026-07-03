@@ -21,7 +21,7 @@ spec:
       source:
         repoURL: http://192.168.6.236:3000/homelab/git-ops
         targetRevision: HEAD
-        path: hello-app/overlays/{{ env }}
+        path: projects/hello-app/overlays/{{ env }}
       destination:
         server: https://kubernetes.default.svc
         namespace: hello-{{env}}
