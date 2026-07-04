@@ -19,7 +19,7 @@ spec:
       source:
         repoURL: http://192.168.4.241:3000/homelab/git-ops
         targetRevision: HEAD
-        path: forgejo-runner/overlays/{{ env }}
+        path: runners/forgejo-runner/overlays/{{ env }}
 
       destination:
         server: https://kubernetes.default.svc
