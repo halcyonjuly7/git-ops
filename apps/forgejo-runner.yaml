@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicatonSet
+metadata:
+  name: forgejo-runner
+  namespace: argocd
+
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+
+  template:
+    metadata:
+      name: forgejo-runner-{{env}}
+
+    spec:
+      project: default
+      source:
+        repoURL: http://192.168.4.241:3000/homelab/git-ops
+        targetRevision: HEAD
+        path: forgejo-runner/overlays/{{ env }}
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: forgejo-runner
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo-runner
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: forgejo-runner
+
+  template:
+    metadata:
+      labels:
+        app: forgejo-runner
+
+
+    spec:
+      serviceAccountName: forgejo-runner
+      containers:
+        - name: runner
+          image: code.forgejo.org/forgejo/runner:3.5.0
+          command:
+            - forgejo-runner
+            - daemon
+
+          env:
+            - name: FORGEJO_INSTANCE_URL
+              value: http://forgejo.management:3000
+            - name: FORGEJO_RUNNER_REGISTRATION_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: forgejo-runner-secret
+                  key: token
+            - name: FORGEJO_RUNNER_NAME
+              value: homelab-runner
+
+            - name: FORGEJO_RUNNER_LABELS
+              value: ubuntu-latest
+
+          volumeMounts:
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+
+      volumes:
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock
+
