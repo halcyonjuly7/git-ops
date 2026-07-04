@@ -1,5 +1,5 @@
 apiVersion: argoproj.io/v1alpha1
-kind: ApplicatonSet
+kind: ApplicationSet
 metadata:
   name: forgejo-runner
   namespace: argocd
