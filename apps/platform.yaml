@@ -1,31 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
-kind: ApplicationSet
+kind: Application
 metadata:
   name: platform
   namespace: argocd
-
 spec:
-  generators:
-    - list:
-        elements:
-          - env: dev
-
-  template:
-    metadata:
-      name: platform-{{ env }}
-    spec:
-      project: default
-      source:
-        repoURL: http://192.168.4.241:3000/homelab/git-ops
-        targetRevision: HEAD
-        path: platform/overlays/{{env}}
-      destination:
-        server: https://kubernetes.default.svc
-        namespace: platform
-
-      syncPolicy:
-        automated:
-          prune: true
-          selfHeal: true
-        syncOptions:
-          - CreateNamespace=true
+  project: default
+  source:
+    repoURL: http://192.168.4.241:3000/homelab/git-ops
+    targetRevision: HEAD
+    path: platform
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: external-secrets
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
