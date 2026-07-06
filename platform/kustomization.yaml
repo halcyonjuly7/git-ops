@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - external-secrets
   - cluster-secret-store
+  - metrics-server
