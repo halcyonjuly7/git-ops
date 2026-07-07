@@ -7,7 +7,6 @@ spec:
   selector:
     matchLabels:
       app: forgejo-runner
-
   template:
     metadata:
       labels:
@@ -19,13 +18,13 @@ spec:
           image: code.forgejo.org/forgejo/runner:3.5.0
           command:
             - /bin/sh
-            - c
+            - -c
             - |
-              if [-f /data/.runner]; then exit 0; fi
+              if [ -f /data/.runner ]; then exit 0; fi
               forgejo-runner register \
                 --no-interactive \
-                --token "$RUNNER_SECRET"
-                --name "$RUNNER_NAME"
+                --token "$RUNNER_SECRET" \
+                --name "$RUNNER_NAME" \
                 --instance "$FORGEJO_INSTANCE_URL"
           env:
             - name: RUNNER_NAME
@@ -37,13 +36,11 @@ spec:
                 secretKeyRef:
                   key: token
                   name: forgejo-runner-secret
-
             - name: FORGEJO_INSTANCE_URL
               value: "http://192.168.4.241:3000/"
           volumeMounts:
             - name: runner-data
               mountPath: /data
-
       containers:
         - name: runner
           image: code.forgejo.org/forgejo/runner:3.5.0
@@ -52,23 +49,20 @@ spec:
             - daemon
             - --config
             - /etc/runner/config.yml
-
           volumeMounts:
             - name: config
               mountPath: /etc/runner
               readOnly: true
-
+            - name: runner-data
+              mountPath: /data
             - name: docker-sock
               mountPath: /var/run/docker.sock
-
       volumes:
         - name: config
           secret:
             secretName: forgejo-runner-secret
-
         - name: runner-data
-          emptyDir: { }
-
+          emptyDir: {}
         - name: docker-sock
           hostPath:
             path: /var/run/docker.sock
