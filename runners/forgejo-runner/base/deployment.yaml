@@ -21,16 +21,11 @@ spec:
             - -c
             - |
               if [ -f /data/.runner ]; then exit 0; fi
-              forgejo-runner register \
+              forgejo-runner create-runner-file  \
                 --no-interactive \
                 --token "$RUNNER_SECRET" \
-                --name "$RUNNER_NAME" \
                 --instance "$FORGEJO_INSTANCE_URL"
           env:
-            - name: RUNNER_NAME
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.name
             - name: RUNNER_SECRET
               valueFrom:
                 secretKeyRef:
