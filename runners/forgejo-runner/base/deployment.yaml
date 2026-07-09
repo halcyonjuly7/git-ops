@@ -22,7 +22,6 @@ spec:
             - |
               if [ -f /data/.runner ]; then exit 0; fi
               forgejo-runner create-runner-file  \
-                --no-interactive \
                 --token "$RUNNER_SECRET" \
                 --instance "$FORGEJO_INSTANCE_URL"
           env:
