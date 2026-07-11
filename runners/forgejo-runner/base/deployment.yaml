@@ -43,7 +43,7 @@ spec:
             privileged: true
           env:
             - name: DOCKER_TLS_CERTDIR
-              value: /certs
+              value: ""
           volumeMounts:
             - name: docker-certs
               mountPath: /certs
@@ -61,19 +61,11 @@ spec:
               forgejo-runner daemon --config /etc/runner/config.yml
           env:
             - name: DOCKER_HOST
-              value: tcp://localhost:2376
-            - name: DOCKER_TLS_CERTDIR
-              value: /certs
-            - name: DOCKER_CERT_PATH
-              value: /certs/client
-            - name: DOCKER_TLS_VERIFY
-              value: "1"
+              value: tcp://localhost:2375
+
           volumeMounts:
             - name: config
               mountPath: /etc/runner
-              readOnly: true
-            - name: docker-certs
-              mountPath: /certs/client
               readOnly: true
 
       volumes:
