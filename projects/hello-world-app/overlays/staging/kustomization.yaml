@@ -12,4 +12,4 @@ patches:
   - path: patch-image.yaml
     target:
       kind: Deployment
-      name: hello-app
+      name: hello-world-app

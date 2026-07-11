@@ -8,5 +8,5 @@ spec:
   template:
     spec:
       containers:
-        - name: hello-app
+        - name: hello-world-app
           image: nginx:1.25-apline
