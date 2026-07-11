@@ -21,7 +21,7 @@ spec:
             - -c
             - |
               if [ -f /data/.runner ]; then exit 0; fi
-              forgejo-runner create-runner-file  \
+              forgejo-runner create-runner-file \
                 --secret "$RUNNER_SECRET" \
                 --instance "$FORGEJO_INSTANCE_URL"
           env:
@@ -35,26 +35,39 @@ spec:
           volumeMounts:
             - name: runner-data
               mountPath: /data
+
       containers:
+        - name: dind
+          image: docker:24-dind
+          securityContext:
+            privileged: true
+          env:
+            - name: DOCKER_TLS_CERTDIR
+              value: /certs
+          volumeMounts:
+            - name: docker-certs
+              mountPath: /certs
+
         - name: runner
           image: code.forgejo.org/forgejo/runner:3.5.0
           command:
-            - forgejo-runner
-            - daemon
-            - --config
-            - /etc/runner/config.yml
+            - sh
+            - -c
+            - |
+              until docker info > /dev/null 2>&1; do
+                echo "waiting for docker daemon..."
+                sleep 2
+              done
+              forgejo-runner daemon --config /etc/runner/config.yml
           env:
             - name: DOCKER_HOST
               value: tcp://localhost:2376
             - name: DOCKER_TLS_CERTDIR
               value: /certs
-
             - name: DOCKER_CERT_PATH
               value: /certs/client
-
             - name: DOCKER_TLS_VERIFY
               value: "1"
-
           volumeMounts:
             - name: config
               mountPath: /etc/runner
@@ -63,21 +76,11 @@ spec:
               mountPath: /certs/client
               readOnly: true
 
-        - name: dind
-          image: docker:24-dind
-          securityContext:
-            privileged: true
-          env:
-            - name: DOCKER_TLS_CERTDIR
-              value: /certs
-
-          volumeMounts:
-            - name: docker-certs
-              mountPath: /certs
-
       volumes:
         - name: config
           secret:
             secretName: forgejo-runner-secret
         - name: docker-certs
+          emptyDir: {}
+        - name: runner-data
           emptyDir: {}
