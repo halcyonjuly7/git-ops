@@ -43,17 +43,41 @@ spec:
             - daemon
             - --config
             - /etc/runner/config.yml
-          securityContext:
-            runAsUser: 0
+          env:
+            - name: DOCKER_HOST
+              value: tcp://localhost:2376
+            - name: DOCKER_TLS_CERTDIR
+              value: /certs
+
+            - name: DOCKER_CERT_PATH
+              value: /certs/client
+
+            - name: DOCKER_TLS_VERIFY
+              value: "1"
+
           volumeMounts:
             - name: config
               mountPath: /etc/runner
               readOnly: true
-            - name: runner-data
-              mountPath: /data
+            - name: docker-certs
+              mountPath: /certs/client
+              readOnly: true
+
+        - name: dind
+          image: docker:24-dind
+          securityContext:
+            privileged: true
+          env:
+            - name: DOCKER_TLS_CERTDIR
+              value: /certs
+
+          volumeMounts:
+            - name: docker-certs
+              mountPath: /certs
+
       volumes:
         - name: config
           secret:
             secretName: forgejo-runner-secret
-        - name: runner-data
+        - name: docker-certs
           emptyDir: {}
