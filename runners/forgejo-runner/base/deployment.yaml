@@ -61,7 +61,7 @@ spec:
               forgejo-runner daemon --config /etc/runner/config.yml
           env:
             - name: DOCKER_HOST
-              value: tcp://localhost:2375
+              value: tcp://localhost:2376
 
           volumeMounts:
             - name: config
