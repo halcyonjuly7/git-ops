@@ -54,7 +54,7 @@ spec:
             - sh
             - -c
             - |
-               until (echo > /dev/tcp/localhost/2375) 2>/dev/null; do
+              until (echo > /dev/tcp/localhost/2375) 2>/dev/null; do
                 echo "waiting for docker daemon..."
                 sleep 2
               done
