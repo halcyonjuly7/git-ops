@@ -1,22 +1,39 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: hello-app
+  name: hello-world-app
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: hello-app
+      app: hello-world-app
   template:
     metadata:
       labels:
-        app: hello-app
+        app: hello-world-app
     spec:
       containers:
-        - name: hello-app
-          image: nginx:latest
+        - name: hello-world-app
+          image: 192.168.4.241:3000/homelab/hello-world-app:latest
           ports:
             - containerPort: 80
+
+          env:
+            - name: BAO_ADDR
+              value: "http://192.168.4.239:8200"
+
+            - name: BAO_ROLE_ID
+              valueFrom:
+                secretKeyRef:
+                  key: role-id
+                  name: hello-world-app-approle
+
+            - name: BAO_SECRET_ID
+              valueFrom:
+                secretKeyRef:
+                  key: secret-id
+                  name: hello-world-app-approle
+
           resources:
             requests:
               cpu: 100m

@@ -7,5 +7,5 @@ spec:
   template:
     spec:
       containers:
-        - name: hello-app
-          image: nginx:1.25-alpine
+        - name: hello-world-app
+          image: 192.168.4.241:3000/homelab/hello-world-app:latest
