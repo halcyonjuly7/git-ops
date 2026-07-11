@@ -43,6 +43,8 @@ spec:
             - daemon
             - --config
             - /etc/runner/config.yml
+          securityContext:
+            runAsUser: 0
           volumeMounts:
             - name: config
               mountPath: /etc/runner
