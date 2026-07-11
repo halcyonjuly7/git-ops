@@ -50,6 +50,7 @@ spec:
 
         - name: runner
           image: code.forgejo.org/forgejo/runner:3.5.0
+          workingDir: /data
           command:
             - sh
             - -c
@@ -67,6 +68,8 @@ spec:
             - name: config
               mountPath: /etc/runner
               readOnly: true
+            - name: runner-data
+              mountPath: /data
 
       volumes:
         - name: config
