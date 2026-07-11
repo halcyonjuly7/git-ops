@@ -51,14 +51,9 @@ spec:
               readOnly: true
             - name: runner-data
               mountPath: /data
-            - name: docker-sock
-              mountPath: /var/run/docker.sock
       volumes:
         - name: config
           secret:
             secretName: forgejo-runner-secret
         - name: runner-data
           emptyDir: {}
-        - name: docker-sock
-          hostPath:
-            path: /var/run/docker.sock
