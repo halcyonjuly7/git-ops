@@ -44,6 +44,9 @@ spec:
           env:
             - name: DOCKER_TLS_CERTDIR
               value: ""
+
+          args:
+            - --insecure-registry=192.168.4.241:3000
           volumeMounts:
             - name: docker-certs
               mountPath: /certs
@@ -76,6 +79,6 @@ spec:
           secret:
             secretName: forgejo-runner-secret
         - name: docker-certs
-          emptyDir: {}
+          emptyDir: { }
         - name: runner-data
-          emptyDir: {}
+          emptyDir: { }
