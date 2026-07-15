@@ -8,4 +8,4 @@ spec:
     spec:
       containers:
         - name: hello-world-app
-          image: 192.168.4.241:3000/homelab/hello-world-app:latest
+          image: 192.168.4.241:3000/homelab/hello-world-app:ecea6b8
