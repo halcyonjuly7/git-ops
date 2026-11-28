@@ -9,3 +9,8 @@ spec:
       containers:
         - name: hello-world-app
           image: nginx:1.25-alpine
+          # nginx listens on 80; replace the base port instead of merging with it
+          ports:
+            - $patch: replace
+            - name: http
+              containerPort: 80

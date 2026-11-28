@@ -1,4 +1,4 @@
-installCRDS: true
+installCRDs: true
 replicaCount: 1
 resources:
   requests:

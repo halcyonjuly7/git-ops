@@ -16,7 +16,8 @@ spec:
         - name: hello-world-app
           image: 192.168.4.241:3000/homelab/hello-world-app:latest
           ports:
-            - containerPort: 80
+            - name: http
+              containerPort: 8000
 
           env:
             - name: BAO_ADDR
